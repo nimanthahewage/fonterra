@@ -1,0 +1,40 @@
+ID	Phase	Task	Description	Deliverable	Acceptance Criteria	Env	CI/CD Tool	Databricks Team Role	Fonterra Team Role	Status
+1	Assessment	Stakeholder mapping	Identify DS, MLE, Platform Admins, Security, and Business owners	RACI	Roles agreed; decision rights defined	All	N/A	PM		Not Started
+2	Assessment	Current state review	Review analytics workspace model dev practices and dev/test/prod maturity; Review current MLOps solution and understand pain points	Assessment doc	Gaps and risks documented	All	N/A	PM, MLE		Not Started
+2	Assessment	Model review	Review ML use cases and identify models for the engagement	Models list	Models identified for the engagement	All	N/A	DS	DS (F)	Not Started
+3	Governance & UC	Verify Unity Catalog enablement	Confirm UC metastore attached to all workspaces; confirm Dedicated access mode for ML	UC readiness checklist	UC enabled; access modes configured	All	N/A		Platform Admin	Not Started
+4	Governance & UC	Establish UC naming	Define catalog.schema.model conventions per env (dev/stage/prod)	Naming standard	Models follow catalog.schema.name scheme	All	N/A	MLE	Platform Admin	Not Started
+5	Governance & UC	Permissions model	Define USE CATALOG/SCHEMA and CREATE MODEL/EXECUTE grants by persona	Grant matrix	Grants applied and validated	All	N/A		Platform Admin	Not Started
+6	Governance & UC	Model aliases	Adopt UC aliases (Champion/Challenger) for deployment status	Alias policy	Aliases used in serving and batch	All	N/A	MLE	MLE (F)	Not Started
+7	Governance & UC	LLM: Foundation Model Selection and Governance strategy	Establish approved model and define model selection criteria (cost, latency, accuracy, PII handling)							
+8	Governance & UC	LLM: Vector Search and RAG infrastructure	Provision Databricks Vector Search endpoint in UC, design chunking strategy, ingestion pipeline, and retrieval method							
+9	Dev 	Source control	Create Git repo(s); choose mono vs multi; branch strategy	Repo and branching doc	Repo created; default branches protected	All	N/A	MLE	MLE (F)	Not Started
+10	Dev 	Git folders (Repos)	Set up production Git folder; restrict edit; enable CI pull	Git folders	PR/merge triggers workspace sync	All	Azure DevOps		Platform Admin	Not Started
+11	Dev 	LLM: Prompt Engineering Framework and Versioning	Create prompt template library in Git with version control, implement evaluation pipeline in MLflow							
+12	Security	Service principals	Create CI/CD service principal; scope workspace perms	SP + token	SP authenticates in pipelines	All	Azure DevOps		Platform Admin	Not Started
+13	Security	LLM: AI Guardrails	Deploy content filtering for inputs/outputs, implement PII redaction layer for LLM inputs							
+14	CI/CD	Databricks CLI	Install/configure CLI in CI runners; OAuth/OIDC federation	CLI config	CLI auth OK	All	Azure DevOps	MLE	MLE (F)	Not Started
+15	CI/CD	Asset Bundles	Initialize DAB template; define jobs/pipelines/serving	databricks.yml	Bundle validate passes	Dev	Azure DevOps	MLE	MLE (F)	Not Started
+16	CI/CD	MLOps Stacks	Scaffold training/inference bundles using mlops-stacks	Stack repo	Pipelines run locally and in dev	Dev	Azure DevOps	MLE	MLE (F)	Not Started
+17	CI/CD	Azure DevOps pipelines	PR (dev) & main (prod) pipelines; validate/deploy/run	Pipelines	Dev deploy on PR; prod on merge	All	Azure DevOps	MLE	MLE (F)	Not Started
+18	CI/CD	LLM: Evaluation Framework	Build automated evaluation pipelines, create human evaluation worfklows							
+19	Environments	Secrets & config	Env-specific variables (catalog, schema, clusters)	Target configs	Overrides applied across envs	All	Azure DevOps	MLE	MLE (F)	Not Started
+20	Analytics integration	UC registration	Update DS notebooks to log models to UC registry	UC-logged models	Register to UC succeeds	Dev	N/A	DS	DS (F)	Not Started
+21	Analytics integration	Signature & schema	Ensure models have MLflow signatures	Signed models	Signature present; predict OK	Dev	N/A	DS	DS (F)	Not Started
+22	Quality	Unit tests	Unit tests for features and model code	Test suite	Tests pass in CI	Dev	Azure DevOps	MLE		Not Started
+23	Quality	Integration tests	Training + batch inference in dev	Integration job	CI green; artifacts captured	Dev	Azure DevOps		MLE (F)	Not Started
+24	Quality	LLM: Observability and Cost Monitoring	Impelment MLflow tracing for token usage, latency by stage, Configure cost tracking dashboards							
+25	Promotion	Stage promotion	Deploy bundle to staging; retrain on staging data	Staging pipeline	Success; baseline metrics met	Staging	Azure DevOps	MLE	MLE (F)	Not Started
+26	Validation	Model evaluation	Compare Staging vs Production (Champ/Chall)	Eval report	KPI thresholds met; risk sign-off	Staging	N/A	DS, MLE	DS (F), MLE (F)	Not Started
+27	Deployment	Serving endpoint	Create Model Serving endpoint (UC model alias/version)	Endpoint	READY; sample scoring OK	Prod	N/A	MLE		Not Started
+28	Deployment	Traffic split	Configure routes for phased rollout/A-B	Traffic config	Split applied; monitoring in place	Prod	N/A	MLE		Not Started
+29	Deployment	LLM: Production Deployment wiht Fallbacks	Configure fallback model strategy for outages (cheaper/faster model as backup)							
+30	Observability	Inference tables	Enable payload logging; AI Gateway usage tracking	Logging enabled	Requests/responses in tables	Prod	N/A	MLE	Platform Admin	Not Started
+31	Observability	System tables	Enable system.serving tables; grants	System tables	Endpoint_usage populated	Prod	N/A		Platform Admin	Not Started
+32	Ops	Rollback plan	Revert alias/version; auto rollback	Runbook	Tested rollback in staging	All	Azure DevOps	MLE	MLE (F)	Not Started
+33	Ops	DR & backups	Recovery, artifact retention, downloads	DR plan	Artifacts restorable; procedures tested	Prod	N/A		Platform Admin	Not Started
+34	Ops	Monitoring & alerts	SLOs; dashboards; notifications	Ops dashboard	Alerts configured and firing	Prod	Azure DevOps	MLE	MLE (F)	Not Started
+35	Enablement	Team training	UC, MLflow 3, DABs, Pipelines, DevOps	Training session	Attendance + hands-on complete	All	N/A	PM	Team	Not Started
+36	Cutover	Go-live checklist	Approvals, comms, warm-up, feature store readiness	Go-live doc	All gates passed; change record filed	Prod	N/A	PM	PM 	Not Started
+37	Post go-live	Hypercare	1-week monitoring; defect triage	Hypercare log	No P1; defects tracked	Prod	N/A	MLE	MLE (F)	Not Started
+38	MLOps for Genie 									
